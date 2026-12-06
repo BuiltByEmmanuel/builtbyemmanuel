@@ -213,6 +213,7 @@ export const ALL_PROJECTS: ProjectShowcaseItem[] = [
     ],
     variant: 'notesphere',
     imageSrc: '/lavendearbeauty.png',
+    liveUrl: 'https://www.lavendearbeauty.de',
   },
 ];
 

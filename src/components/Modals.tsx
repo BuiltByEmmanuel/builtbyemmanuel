@@ -6,6 +6,7 @@ import {
   ProjectShowcaseItem,
   SERVICE_PILLARS,
 } from '../data/portfolioData';
+import { CONTACT_EMAIL, submitContactInquiry } from '../lib/contact';
 
 interface ContactModalProps {
   isOpen: boolean;
@@ -33,6 +34,8 @@ export const ContactProjectModal: React.FC<ContactModalProps> = ({
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [brief, setBrief] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
@@ -52,14 +55,36 @@ export const ContactProjectModal: React.FC<ContactModalProps> = ({
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !email.trim()) return;
-    setSubmitted(true);
+    if (!name.trim() || !email.trim() || isSubmitting) return;
+
+    setIsSubmitting(true);
+    setErrorMessage(null);
+    try {
+      await submitContactInquiry({
+        name,
+        email,
+        service: selectedService,
+        timeline,
+        brief,
+      });
+      setSubmitted(true);
+    } catch (error) {
+      setErrorMessage(
+        error instanceof Error
+          ? error.message
+          : `Failed to send. You can also email ${CONTACT_EMAIL} directly.`
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleResetAndClose = () => {
     setSubmitted(false);
+    setErrorMessage(null);
+    setIsSubmitting(false);
     setName('');
     setEmail('');
     setBrief('');
@@ -228,6 +253,12 @@ export const ContactProjectModal: React.FC<ContactModalProps> = ({
               />
             </div>
 
+            {errorMessage && (
+              <p role="alert" className="text-[13px] text-red-600 font-medium">
+                {errorMessage}
+              </p>
+            )}
+
             <div className="pt-1 flex items-center justify-end gap-3">
               <button
                 type="button"
@@ -238,9 +269,10 @@ export const ContactProjectModal: React.FC<ContactModalProps> = ({
               </button>
               <button
                 type="submit"
-                className="btn-tactile-dark group inline-flex items-center gap-3 pl-5 pr-2 py-2 rounded-full text-white text-[13.5px] font-medium cursor-pointer"
+                disabled={isSubmitting}
+                className="btn-tactile-dark group inline-flex items-center gap-3 pl-5 pr-2 py-2 rounded-full text-white text-[13.5px] font-medium cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
               >
-                <span>Send Inquiry</span>
+                <span>{isSubmitting ? 'Sending...' : 'Send Inquiry'}</span>
                 <span className="w-7 h-7 rounded-full bg-white text-[#141414] flex items-center justify-center">
                   <ArrowRight className="w-3.5 h-3.5 stroke-[2.25] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:rotate-[360deg]" />
                 </span>

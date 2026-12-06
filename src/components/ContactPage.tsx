@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { ArrowRight, Check, Clock, Globe2, Sparkles } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import { DisciplineCategory } from '../data/portfolioData';
+import { CONTACT_EMAIL, submitContactInquiry } from '../lib/contact';
 import { EMMANUEL_PORTRAIT_SRC } from './AboutPortraitArtwork';
 
 interface ContactPageProps {
@@ -25,6 +26,8 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialService }) => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [brief, setBrief] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState<{ name: string; email: string } | null>(null);
 
   useEffect(() => {
@@ -33,13 +36,33 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialService }) => {
     }
   }, [initialService]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !email.trim()) return;
-    setSubmitted({ name: name.trim(), email: email.trim() });
-    setName('');
-    setEmail('');
-    setBrief('');
+    if (!name.trim() || !email.trim() || isSubmitting) return;
+
+    setIsSubmitting(true);
+    setErrorMessage(null);
+    try {
+      await submitContactInquiry({
+        name,
+        email,
+        service: selectedService,
+        timeline,
+        brief,
+      });
+      setSubmitted({ name: name.trim(), email: email.trim() });
+      setName('');
+      setEmail('');
+      setBrief('');
+    } catch (error) {
+      setErrorMessage(
+        error instanceof Error
+          ? error.message
+          : `Failed to send. You can also email ${CONTACT_EMAIL} directly.`
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -271,11 +294,18 @@ export const ContactPage: React.FC<ContactPageProps> = ({ initialService }) => {
                   />
                 </div>
 
+                {errorMessage && (
+                  <p role="alert" className="text-[13px] text-red-600 font-medium">
+                    {errorMessage}
+                  </p>
+                )}
+
                 <button
                   type="submit"
-                  className="btn-tactile-dark group w-full rounded-full py-3.5 px-6 text-white text-[14px] font-medium flex items-center justify-center gap-3.5 cursor-pointer transition-transform duration-150 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2"
+                  disabled={isSubmitting}
+                  className="btn-tactile-dark group w-full rounded-full py-3.5 px-6 text-white text-[14px] font-medium flex items-center justify-center gap-3.5 cursor-pointer transition-transform duration-150 active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 focus-visible:ring-offset-2"
                 >
-                  <span>Send Message</span>
+                  <span>{isSubmitting ? 'Sending...' : 'Send Message'}</span>
                   <span className="w-7 h-7 rounded-full bg-white text-[#141414] flex items-center justify-center">
                     <ArrowRight className="w-3.5 h-3.5 stroke-[2.25] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:rotate-[360deg]" />
                   </span>
