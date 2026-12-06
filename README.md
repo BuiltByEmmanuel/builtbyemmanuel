@@ -1,20 +1,59 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# BuiltByEmmanuel — Developer Portfolio
 
-# Run and deploy your AI Studio app
+Personal portfolio website for **Emmanuel** (`BuiltByEmmanuel`), showcasing full-stack web applications, interactive frontends, APIs & architecture, and services.
 
-This contains everything you need to run your app locally.
+## Tech Stack
 
-View your app in AI Studio: https://ai.studio/apps/51969037-7c47-4a60-8d0b-a7a3de9a67bd
+- **Framework:** React 19 + TypeScript
+- **Build Tool:** Vite
+- **Styling:** Tailwind CSS v4
+- **Animations & Icons:** Motion, Lucide React
+
+## Features
+
+- **Multi-Page Navigation:** Clean client-side routes for Home (`/`), About (`/about`), Projects (`/projects`), Services (`/services`), and Contact (`/contact`).
+- **Project Showcase:** Filterable projects by discipline (`Web & App Development`, `Interactive Frontend`, `APIs & Architecture`) with detailed case-study modals.
+- **Services & Experience:** Service pillars, career path, certifications, and testimonials.
+- **Vercel-Ready:** Includes `vercel.json` SPA rewrites so direct route refreshes work cleanly in production.
+
+## Project Structure
+
+```text
+├── public/                 # Static assets and brand SVGs
+├── src/
+│   ├── components/         # Page views, sections, and UI components
+│   ├── data/
+│   │   └── portfolioData.ts # Service pillars and project showcase data
+│   ├── App.tsx             # Root component and client-side routing
+│   ├── index.css           # Global styles and Tailwind CSS entry
+│   └── main.tsx            # Application mount
+├── index.html              # HTML entry point
+├── package.json            # Dependencies and scripts
+├── vercel.json             # Vercel SPA rewrite configuration
+└── vite.config.ts          # Vite configuration
+```
 
 ## Run Locally
 
-**Prerequisites:**  Node.js
+**Prerequisites:** Node.js (v18+)
 
+```bash
+# Install dependencies
+npm install
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+# Start development server (http://localhost:3000)
+npm run dev
+```
+
+## Scripts
+
+- `npm run dev` — Start the Vite dev server on port `3000`
+- `npm run lint` — Run TypeScript type-checking (`tsc --noEmit`)
+- `npm run build` — Build the production bundle into `dist/`
+- `npm run preview` — Preview the production build locally
+
+## Deployment (Vercel)
+
+1. Push this repository to GitHub (`BuiltByEmmanuel/builtbyemmanuel`).
+2. Import the repository at [vercel.com/new](https://vercel.com/new).
+3. Vercel automatically detects **Vite** (`npm run build` → `dist/`) and uses `vercel.json` for SPA routing.
