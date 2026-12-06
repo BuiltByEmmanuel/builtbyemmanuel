@@ -31,6 +31,8 @@ export interface ProjectShowcaseItem {
   stack: string[];
   metrics: { label: string; value: string }[];
   variant: 'mindlink' | 'disputefox' | 'notesphere' | 'taskflow';
+  imageSrc?: string;
+  liveUrl?: string;
 }
 
 export const SERVICE_PILLARS: ServicePillar[] = [
@@ -87,97 +89,130 @@ export const SERVICE_PILLARS: ServicePillar[] = [
   },
 ];
 
-export const FEATURED_PROJECTS: ProjectShowcaseItem[] = [
+export const ALL_PROJECTS: ProjectShowcaseItem[] = [
   {
-    id: 'mindlink',
-    tag: 'Health:',
-    title: 'MindLink',
+    id: 'happikonnect',
+    tag: 'SaaS:',
+    title: 'HappiKonnect',
     year: '2026',
     category: 'Web & App Development',
-    gradient: 'linear-gradient(180deg, #0066FF 0%, #0098B8 48%, #00DF42 100%)',
-    shadowColor: '0 24px 48px -16px rgba(0, 175, 95, 0.28)',
-    outcome: '+32% Patient Engagement',
+    gradient: 'linear-gradient(180deg, #0EA5E9 0%, #0284C7 48%, #1D4ED8 100%)',
+    shadowColor: '0 24px 48px -16px rgba(14, 165, 233, 0.3)',
+    outcome: '99.8% DND-Bypass Delivery',
     summary:
-      'I designed and built a full-stack patient telemetry and mental wellness dashboard that unifies daily check-ins, clinician notes, and progress analytics in real time.',
+      'Automated customer retention and birthday marketing platform for Nigerian retail businesses—turning one-time shoppers into repeat regulars with scheduled SMS/WhatsApp wishes and VIP loyalty perks.',
     challenge:
-      'Care teams were juggling disconnected spreadsheets and legacy portals, making it hard to spot mood trends or respond early.',
+      'Local pharmacies, boutiques, and restaurants struggled to capture customer birthdays or send reliable automated greetings without manual spreadsheets.',
     solution:
-      'I engineered an encrypted React + Node.js portal with live streak visualization, automated follow-up triggers, and HIPAA-conscious role controls.',
-    stack: ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Tailwind CSS'],
+      'Built a full-stack web dashboard and mobile app with QR opt-in standees, automated 9:00 AM WAT birthday dispatches, and Paystack subscription billing.',
+    stack: ['React', 'TypeScript', 'Expo', 'Supabase', 'Paystack'],
     metrics: [
-      { label: 'Weekly Active Users', value: '+32%' },
-      { label: 'Check-in Speed', value: '18s' },
-      { label: 'Clinician Prep Time', value: '-45%' },
+      { label: 'Delivery Rate', value: '99.8%' },
+      { label: 'Active Stores', value: '1,420+' },
+      { label: 'Repeat Traffic', value: '+35%' },
     ],
     variant: 'mindlink',
+    imageSrc: '/HappiKonnect.png',
+    liveUrl: 'https://happikonnect.com',
   },
   {
-    id: 'disputefox',
+    id: 'profitabletradinghub',
     tag: 'Fintech:',
-    title: 'DisputeFox',
+    title: 'Profitable Trading Hub',
     year: '2026',
-    category: 'APIs & Architecture',
-    gradient: 'linear-gradient(180deg, #FBD028 0%, #98A49B 48%, #2E6BFF 100%)',
-    shadowColor: '0 24px 48px -16px rgba(46, 107, 255, 0.28)',
-    outcome: '3.2x Faster Resolution',
+    category: 'Interactive Frontend',
+    gradient: 'linear-gradient(180deg, #F5B800 0%, #B45309 48%, #18181B 100%)',
+    shadowColor: '0 24px 48px -16px rgba(245, 184, 0, 0.28)',
+    outcome: 'Cohort Enrollment Platform',
     summary:
-      'I architected an automated chargeback and credit dispute management web app with live bureau scoring, evidence builders, and webhook pipelines.',
+      'High-conversion dark-mode mentorship and education platform for forex and prop-firm traders, featuring cohort enrollment flows, video breakdowns, and structured curriculum.',
     challenge:
-      'Merchants and analysts wasted hours compiling PDF evidence packets across payment gateways before dispute deadlines expired.',
+      'Traders needed a clear, trustworthy hub to understand structured risk-management frameworks and apply for monthly mentorship cohorts.',
     solution:
-      'I built a unified Stripe & payment-webhook ingestion engine paired with a guided score dashboard and one-click evidence compilation.',
-    stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Stripe Webhooks', 'Prisma'],
+      'Crafted a responsive React 19 and TypeScript web app with editorial typography, interactive enrollment flows, and fast Vercel edge delivery.',
+    stack: ['React 19', 'TypeScript', 'Vite', 'Tailwind CSS', 'Vercel'],
     metrics: [
-      { label: 'Win Rate Lift', value: '+27%' },
-      { label: 'Resolution Speed', value: '3.2x' },
-      { label: 'API Uptime', value: '99.98%' },
+      { label: 'Lighthouse Perf', value: '98+' },
+      { label: 'Enrollment Flow', value: '<2m' },
+      { label: 'Mobile Ready', value: '100%' },
     ],
     variant: 'disputefox',
+    imageSrc: '/profitabletradinghub.png',
+    liveUrl: 'https://profitabletradinghub.vercel.app',
   },
   {
-    id: 'notesphere',
-    tag: 'Education:',
-    title: 'NoteSphere',
-    year: '2025',
-    category: 'Interactive Frontend',
-    gradient: 'linear-gradient(180deg, #FF0078 0%, #8626C8 48%, #0F46FF 100%)',
-    shadowColor: '0 24px 48px -16px rgba(134, 38, 200, 0.28)',
-    outcome: '60fps Live Collaboration',
+    id: 'radstocktimes',
+    tag: 'Media:',
+    title: 'Radstock Times',
+    year: '2026',
+    category: 'Web & App Development',
+    gradient: 'linear-gradient(180deg, #EF4444 0%, #991B1B 48%, #111827 100%)',
+    shadowColor: '0 24px 48px -16px rgba(239, 68, 68, 0.28)',
+    outcome: 'Live Local News Portal',
     summary:
-      'I crafted a spatial study workspace and collaborative note canvas where students organize visual boards, flashcards, and synced markdown summaries.',
+      'Digital news and community journalism platform covering Radstock and Midsomer Norton with a breaking-headlines ticker, category feeds, and dark/light reading modes.',
     challenge:
-      'Traditional note apps felt rigid for visual learners who wanted sticky-note freedom alongside structured lecture outlines.',
+      'Readers needed a fast, readable local news hub organized across community, editorial, opinion, and heritage sections on any device.',
     solution:
-      'I built a crisp WebSocket-synced canvas with instant keyboard shortcuts, optimistic state updates, and fluid drag-and-snap interactions.',
-    stack: ['React', 'TypeScript', 'WebSockets', 'Motion', 'Redis'],
+      'Delivered a structured editorial layout with live headline tickers, popular-news sidebars, search, and accessible typography controls.',
+    stack: ['WordPress', 'Custom Theme', 'JavaScript', 'CSS3', 'SEO'],
     metrics: [
-      { label: 'Daily Retention', value: '+44%' },
-      { label: 'Sync Latency', value: '<40ms' },
-      { label: 'Student Rating', value: '4.9/5' },
+      { label: 'Sections', value: '6+' },
+      { label: 'Reading Modes', value: 'Light/Dark' },
+      { label: 'Live Status', value: 'Production' },
     ],
     variant: 'notesphere',
+    imageSrc: '/radstocktimes.png',
+    liveUrl: 'https://radstocktimes.co.uk',
   },
   {
-    id: 'taskflow',
-    tag: 'Productivity:',
-    title: 'TaskFlow',
-    year: '2025',
-    category: 'Web & App Development',
-    gradient: 'linear-gradient(180deg, #FF1276 0%, #FF384C 48%, #FF5E1E 100%)',
-    shadowColor: '0 24px 48px -16px rgba(255, 62, 60, 0.28)',
-    outcome: '+20% Team Velocity',
+    id: 'jfcfunerals',
+    tag: 'Service:',
+    title: 'JFC Funerals',
+    year: '2026',
+    category: 'Interactive Frontend',
+    gradient: 'linear-gradient(180deg, #6B8E73 0%, #34543D 48%, #1B3624 100%)',
+    shadowColor: '0 24px 48px -16px rgba(52, 84, 61, 0.3)',
+    outcome: '24/7 Inquiry & Hotline Flow',
     summary:
-      'I built an end-to-end sprint planning and customer-delivery platform featuring custom workflow automations, time budgets, and client-ready portals.',
+      'Compassionate funeral and memorial care website designed with calm sage-green palettes, clear serif typography, and immediate 24/7 hotline and online inquiry access.',
     challenge:
-      'Growing product agencies struggled to keep engineering sprints and client approvals aligned without switching between four separate tools.',
+      'Families in urgent need required a dignified, easy-to-navigate site where they could reach the care team immediately without friction.',
     solution:
-      'I shipped a clean full-stack workspace combining interactive Kanban boards, automated milestone notifications, and live delivery metrics.',
-    stack: ['React', 'Express', 'TypeScript', 'PostgreSQL', 'Tailwind CSS'],
+      'Built a serene, responsive web experience featuring prominent 24/7 hotline actions, gallery views, and streamlined online inquiry forms.',
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Responsive UI'],
     metrics: [
-      { label: 'Delivery Velocity', value: '+20%' },
-      { label: 'Status Meetings', value: '-55%' },
-      { label: 'Active Workspaces', value: '1,400+' },
+      { label: 'Hotline Access', value: '1-Click' },
+      { label: 'Inquiry Flow', value: '24/7' },
+      { label: 'Accessibility', value: 'High' },
     ],
     variant: 'taskflow',
+    imageSrc: '/jfcfunerals.png',
+  },
+  {
+    id: 'lavendearbeauty',
+    tag: 'Beauty:',
+    title: 'Lavendear Beauty',
+    year: '2026',
+    category: 'Web & App Development',
+    gradient: 'linear-gradient(180deg, #A855F7 0%, #6D28D9 48%, #3B0764 100%)',
+    shadowColor: '0 24px 48px -16px rgba(168, 85, 247, 0.3)',
+    outcome: 'Online Booking & Showcase',
+    summary:
+      'Luxury hair extensions and beauty brand website featuring rich editorial hero visuals, service exploration, and direct appointment booking.',
+    challenge:
+      'The brand needed an elevated digital storefront to showcase premium extension services and convert visitors into booked appointments.',
+    solution:
+      'Designed and built a bold, mobile-responsive web presence with clear service navigation and prominent Book Now conversion paths.',
+    stack: ['Web Design', 'Frontend UI', 'Responsive Layout', 'Booking Flow'],
+    metrics: [
+      { label: 'Booking CTA', value: 'Above Fold' },
+      { label: 'Multi-Language', value: 'Ready' },
+      { label: 'Responsive', value: '100%' },
+    ],
+    variant: 'notesphere',
+    imageSrc: '/lavendearbeauty.png',
   },
 ];
+
+export const FEATURED_PROJECTS: ProjectShowcaseItem[] = ALL_PROJECTS.slice(0, 4);

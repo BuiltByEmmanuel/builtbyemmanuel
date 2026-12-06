@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowRight, Check, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, X } from 'lucide-react';
 import {
+  ALL_PROJECTS,
   DisciplineCategory,
-  FEATURED_PROJECTS,
   ProjectShowcaseItem,
   SERVICE_PILLARS,
 } from '../data/portfolioData';
@@ -517,6 +517,16 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
           {project.summary}
         </p>
 
+        {project.imageSrc && (
+          <div className="mt-5 aspect-[16/10] w-full rounded-2xl overflow-hidden border border-black/[0.06] bg-neutral-100">
+            <img
+              src={project.imageSrc}
+              alt={`${project.title} website preview`}
+              className="w-full h-full object-cover object-top"
+            />
+          </div>
+        )}
+
         <div className="mt-6 grid grid-cols-3 gap-4 rounded-2xl bg-[#F5F5F6] p-5">
           {project.metrics.map((metric) => (
             <div key={metric.label}>
@@ -548,19 +558,32 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({
             <span className="font-medium text-[#141414]">Stack: </span>
             {project.stack.join(' · ')}
           </div>
-          <button
-            type="button"
-            onClick={() => {
-              onClose();
-              onStartSimilarProject(project.category);
-            }}
-            className="btn-tactile-dark group inline-flex items-center gap-3 pl-5 pr-2 py-2 rounded-full text-white text-[13px] font-medium whitespace-nowrap shrink-0 cursor-pointer self-start sm:self-auto"
-          >
-            <span>Build something similar</span>
-            <span className="w-7 h-7 rounded-full bg-white text-[#141414] flex items-center justify-center">
-              <ArrowRight className="w-3.5 h-3.5 stroke-[2.25] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:rotate-[360deg]" />
-            </span>
-          </button>
+          <div className="flex flex-wrap items-center gap-2.5 self-start sm:self-auto">
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-black/[0.12] text-[#141414] text-[13px] font-medium hover:bg-neutral-100 transition-colors whitespace-nowrap"
+              >
+                <span>Visit Live Site</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+            )}
+            <button
+              type="button"
+              onClick={() => {
+                onClose();
+                onStartSimilarProject(project.category);
+              }}
+              className="btn-tactile-dark group inline-flex items-center gap-3 pl-5 pr-2 py-2 rounded-full text-white text-[13px] font-medium whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <span>Build something similar</span>
+              <span className="w-7 h-7 rounded-full bg-white text-[#141414] flex items-center justify-center">
+                <ArrowRight className="w-3.5 h-3.5 stroke-[2.25] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:rotate-[360deg]" />
+              </span>
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -593,8 +616,8 @@ export const AllProjectsModal: React.FC<AllProjectsModalProps> = ({
 
   const filtered =
     filter === 'All'
-      ? FEATURED_PROJECTS
-      : FEATURED_PROJECTS.filter((p) => p.category === filter);
+      ? ALL_PROJECTS
+      : ALL_PROJECTS.filter((p) => p.category === filter);
 
   return (
     <div

@@ -2,8 +2,8 @@ import React from 'react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import {
+  ALL_PROJECTS,
   DisciplineCategory,
-  FEATURED_PROJECTS,
   ProjectShowcaseItem,
 } from '../data/portfolioData';
 import { ProjectMockupArtwork } from './ProjectMockupArtwork';
@@ -31,8 +31,8 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
   const prefersReducedMotion = useReducedMotion();
   const filteredProjects =
     selectedCategory === 'All'
-      ? FEATURED_PROJECTS
-      : FEATURED_PROJECTS.filter((item) => item.category === selectedCategory);
+      ? ALL_PROJECTS
+      : ALL_PROJECTS.filter((item) => item.category === selectedCategory);
 
   return (
     <section
@@ -118,7 +118,11 @@ export const ProjectsPage: React.FC<ProjectsPageProps> = ({
                 className="group relative w-full rounded-[20px] p-3.5 pb-4 text-left cursor-pointer transition-transform duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900"
               >
                 <div className="relative aspect-[16/10] w-full rounded-[14px] overflow-hidden bg-neutral-200 shadow-[0_14px_28px_-10px_rgba(0,0,0,0.35)]">
-                  <ProjectMockupArtwork variant={project.variant} />
+                  <ProjectMockupArtwork
+                    variant={project.variant}
+                    imageSrc={project.imageSrc}
+                    title={project.title}
+                  />
                 </div>
 
                 <div className="mt-3.5 px-1 flex items-center justify-between text-white">

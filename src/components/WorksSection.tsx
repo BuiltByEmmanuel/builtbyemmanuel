@@ -87,7 +87,11 @@ export const WorksSection: React.FC<WorksSectionProps> = ({
               {/* Inner Hardware / UI Preview Frame */}
               <div className="aspect-[16/10] w-full rounded-[16px] overflow-hidden bg-white shadow-sm">
                 <div className="w-full h-full transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]">
-                  <ProjectMockupArtwork variant={project.variant} />
+                  <ProjectMockupArtwork
+                    variant={project.variant}
+                    imageSrc={project.imageSrc}
+                    title={project.title}
+                  />
                 </div>
               </div>
 

@@ -1,9 +1,21 @@
 import React from 'react';
 import { ProjectShowcaseItem } from '../data/portfolioData';
 
-export const ProjectMockupArtwork: React.FC<{ variant: ProjectShowcaseItem['variant'] }> = ({
-  variant,
-}) => {
+export const ProjectMockupArtwork: React.FC<{
+  variant: ProjectShowcaseItem['variant'];
+  imageSrc?: string;
+  title?: string;
+}> = ({ variant, imageSrc, title }) => {
+  if (imageSrc) {
+    return (
+      <img
+        src={imageSrc}
+        alt={title ? `${title} website preview` : 'Project website preview'}
+        className="w-full h-full object-cover object-top"
+        loading="lazy"
+      />
+    );
+  }
   if (variant === 'mindlink') {
     return (
       <svg viewBox="0 0 460 280" className="w-full h-full" aria-hidden="true">
