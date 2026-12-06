@@ -138,7 +138,7 @@ export const ALL_PROJECTS: ProjectShowcaseItem[] = [
     ],
     variant: 'disputefox',
     imageSrc: '/profitabletradinghub.png',
-    liveUrl: 'https://profitabletradinghub.vercel.app',
+    liveUrl: 'https://www.profitabletradinghub.org',
   },
   {
     id: 'radstocktimes',
@@ -188,6 +188,7 @@ export const ALL_PROJECTS: ProjectShowcaseItem[] = [
     ],
     variant: 'taskflow',
     imageSrc: '/jfcfunerals.png',
+    liveUrl: 'https://jfcfunerals.vercel.app/',
   },
   {
     id: 'lavendearbeauty',
